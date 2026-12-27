@@ -925,7 +925,9 @@ class AssetGraph:
             # don't try to compute timestamps if any parent is paused, since they may not exist (and have no cached ts)
             if parent.status != AssetStatus.Unavailable and (not any_paused_failed):
                 ts = await parent.timestamp()
-                if latest_parent_timestamp == AssetStatus.Unavailable:
+                if ts == AssetStatus.Unavailable:
+                    any_stale_unav = True
+                elif latest_parent_timestamp == AssetStatus.Unavailable:
                     latest_parent_timestamp = ts
                 else:
                     latest_parent_timestamp = latest_parent_timestamp if latest_parent_timestamp > ts else ts
